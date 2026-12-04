@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -70 1101 880" font-family="Arial, sans-serif" font-size="12">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3071d8"/></marker></defs>
+<rect x="-40" y="-70" width="1101" height="880" fill="#ffffff"/>
+<text x="1021" y="-30" direction="rtl" font-size="16" font-weight="bold" fill="#222">ثلاث مراحل على الأكثر في كل صف، من اليمين إلى اليسار</text>
+<path d="M837 18 L174 18" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M174 34 L837 34" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M174 50 L268.5 50 Q276.5 50 276.5 58 L276.5 244 Q276.5 252 284.5 252 L379 252" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M629 252 L888 252 Q896 252 896 260 L896 436" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M87 68 L87 690" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M771 482 L629 482" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M512 528 L512 678" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M379 724 L152 724" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M496 678 L496 528" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M629 724 L888 724 Q896 724 896 716 L896 528" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="837" y="0" width="118" height="68" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="896" y="38" text-anchor="middle" fill="#fff" font-weight="bold">مسودة</text>
+<rect x="0" y="0" width="174" height="68" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="87" y="38" text-anchor="middle" fill="#fff" font-weight="bold">قيد المراجعة</text>
+<rect x="379" y="218" width="250" height="68" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="504" y="256" text-anchor="middle" fill="#fff" font-weight="bold">جاهز للجدولة</text>
+<rect x="771" y="436" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="896" y="486" text-anchor="middle" fill="#fff" font-weight="bold">منشور في التوثيق</text>
+<rect x="379" y="436" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="504" y="486" text-anchor="middle" fill="#fff" font-weight="bold">مسودة التنقيح</text>
+<rect x="379" y="678" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="504" y="728" text-anchor="middle" fill="#fff" font-weight="bold">مراجعة التنقيح</text>
+<rect x="22" y="690" width="130" height="68" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="87" y="728" text-anchor="middle" fill="#fff" font-weight="bold">مرفوض</text>
+<rect x="388" y="3" width="235" height="30" rx="4" fill="#2a6fc9"/>
+<text x="505.5" y="22" text-anchor="middle" fill="#fff" font-size="11">إرسال المقال للمراجعة</text>
+<rect x="628.9" y="19" width="151" height="30" rx="4" fill="#2a6fc9"/>
+<text x="704.4" y="38" text-anchor="middle" fill="#fff" font-size="11">إعادة إلى المسودة</text>
+<rect x="121.5" y="136" width="310" height="30" rx="4" fill="#2a6fc9"/>
+<text x="276.5" y="155" text-anchor="middle" fill="#fff" font-size="11">موافق، جدولة هذا المقال في التوثيق</text>
+<rect x="744" y="237" width="221" height="30" rx="4" fill="#2a6fc9"/>
+<text x="854.5" y="256" text-anchor="middle" fill="#fff" font-size="11">نُشر في التوثيق</text>
+<rect x="36" y="364" width="102" height="30" rx="4" fill="#2a6fc9"/>
+<text x="87" y="383" text-anchor="middle" fill="#fff" font-size="11">رفض</text>
+<rect x="649" y="467" width="102" height="30" rx="4" fill="#2a6fc9"/>
+<text x="700" y="486" text-anchor="middle" fill="#fff" font-size="11">تنقيح</text>
+<rect x="377" y="588" width="270" height="30" rx="4" fill="#2a6fc9"/>
+<text x="512" y="607" text-anchor="middle" fill="#fff" font-size="11">إرسال التنقيح للمراجعة</text>
+<rect x="183" y="709" width="165" height="30" rx="4" fill="#2a6fc9"/>
+<text x="265.5" y="728" text-anchor="middle" fill="#fff" font-size="11">رفض التنقيح</text>
+<rect x="389" y="625.5" width="214" height="30" rx="4" fill="#2a6fc9"/>
+<text x="496" y="644.5" text-anchor="middle" fill="#fff" font-size="11">إعادة التنقيح إلى المسودة</text>
+<rect x="774.5" y="709" width="172" height="30" rx="4" fill="#2a6fc9"/>
+<text x="860.5" y="728" text-anchor="middle" fill="#fff" font-size="11">اعتماد التنقيح</text>
+</svg>
