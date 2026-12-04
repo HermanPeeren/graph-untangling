@@ -14,7 +14,7 @@ stages of a workflow and to route its transitions.
 **[Open the workflow editor in Joomla Playground](https://hermanpeeren.github.io/joomla-playground-extensions/?blueprint-url=https://raw.githubusercontent.com/HermanPeeren/graph-untangling/main/playground/blueprint.json)**:
 Joomla running in your browser, nothing to install. It opens the *Documentation Contributions Workflow*
 in the graphical workflow editor, with its stages where the editor puts them now, tangled. Choose
-*Stages per row* and click **Arrange Stages**; drag a stage, and the lines follow. The same workflow
+*Stages Per Row* and click **Arrange Stages**; drag a stage, and the lines follow. The same workflow
 *never arranged* (Content: Workflows) has no stage positions yet: the editor arranges it when you open it.
 The playground is thrown away when you close the tab.
 
