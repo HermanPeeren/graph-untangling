@@ -16,13 +16,11 @@ import zipfile
 from pathlib import Path
 
 FILES = [
-    'administrator/components/com_content/config.xml',
     'administrator/components/com_workflow/src/Controller/GraphController.php',
     'administrator/components/com_workflow/src/Model/GraphModel.php',
     'administrator/components/com_workflow/src/View/Graph/HtmlView.php',
     'administrator/components/com_workflow/tmpl/graph/default_texts.php',
     'administrator/language/en-GB/com_workflow.ini',
-    'administrator/language/en-GB/joomla.ini',
     'media/com_workflow/js/workflow-graph.js',
     'media/com_workflow/js/workflow-graph.min.js',
     'media/com_workflow/js/workflow-graph-client.js',

@@ -14,13 +14,16 @@ stages of a workflow and to route its transitions.
 **[Open the workflow editor in Joomla Playground](https://hermanpeeren.github.io/joomla-playground-extensions/?blueprint-url=https://raw.githubusercontent.com/HermanPeeren/graph-untangling/main/playground/blueprint.json)**:
 Joomla running in your browser, nothing to install. It opens the *Documentation Contributions Workflow*
 in the graphical workflow editor, with its stages where the editor puts them now, tangled. Choose
-*Stages per row* and click **Arrange Stages**; drag a stage, and the lines follow. The playground is
-thrown away when you close the tab.
+*Stages per row* and click **Arrange Stages**; drag a stage, and the lines follow. The same workflow
+*never arranged* (Content: Workflows) has no stage positions yet: the editor arranges it when you open it.
+The playground is thrown away when you close the tab.
 
 The [blueprint](playground/blueprint.json) installs Joomla 6.2, unpacks
 [workflow-graph.zip](playground/workflow-graph.zip) over it (the files of the workflow editor that use this
 library, from the `feature/workflow-graph-layout` branch of joomla-cms), turns on workflows for articles and
-adds the workflow. [make-overlay.py](playground/make-overlay.py) makes the zip from a checkout of that branch.
+adds the two workflows. [make-overlay.py](playground/make-overlay.py) makes the zip from a checkout of that branch.
+[pr-test.json](playground/pr-test.json) adds only the workflows, for testing the pull request with the
+playground's `?pr=`.
 
 ## What it does
 

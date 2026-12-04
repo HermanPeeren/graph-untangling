@@ -26,10 +26,10 @@
 <text x="504" y="728" text-anchor="middle" fill="#fff" font-weight="bold">مراجعة التنقيح</text>
 <rect x="22" y="690" width="130" height="68" rx="6" fill="#132f53" stroke="#0b1d33"/>
 <text x="87" y="728" text-anchor="middle" fill="#fff" font-weight="bold">مرفوض</text>
-<rect x="388" y="3" width="235" height="30" rx="4" fill="#2a6fc9"/>
-<text x="505.5" y="22" text-anchor="middle" fill="#fff" font-size="11">إرسال المقال للمراجعة</text>
-<rect x="628.9" y="19" width="151" height="30" rx="4" fill="#2a6fc9"/>
-<text x="704.4" y="38" text-anchor="middle" fill="#fff" font-size="11">إعادة إلى المسودة</text>
+<rect x="454.29999999999995" y="3" width="235" height="30" rx="4" fill="#2a6fc9"/>
+<text x="571.8" y="22" text-anchor="middle" fill="#fff" font-size="11">إرسال المقال للمراجعة</text>
+<rect x="297.4" y="19" width="151" height="30" rx="4" fill="#2a6fc9"/>
+<text x="372.9" y="38" text-anchor="middle" fill="#fff" font-size="11">إعادة إلى المسودة</text>
 <rect x="121.5" y="136" width="310" height="30" rx="4" fill="#2a6fc9"/>
 <text x="276.5" y="155" text-anchor="middle" fill="#fff" font-size="11">موافق، جدولة هذا المقال في التوثيق</text>
 <rect x="744" y="237" width="221" height="30" rx="4" fill="#2a6fc9"/>
