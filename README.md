@@ -34,9 +34,11 @@ playground's `?pr=`.
   within the layers with as few crossings as possible (exact for small layers).
 - **Lines.** `routeEdges(rects, edges)`: right-angled routing. Each line gets its own sides, its own
   point on the box and its own lane, so no two lines coincide; labels are placed where they cover no
-  box, no other label and no other line.
+  box, no other label and no other line, and no line runs right beside them.
 - **Polishing.** `improveLayout(...)` (one column) and `gridLayout(...)` (at most *n* stages a row):
-  a search until the drawing reaches the crossing number, with arrows in the reading direction.
+  a search until the drawing reaches the crossing number, with no label covered or touched by a line
+  and arrows in the reading direction. In the grid, without such a drawing after three runs, up to six
+  more follow.
 - **Everything together.** `layoutGraph(graph, opts)`; with `opts.rtl` the result is mirrored for a
   right-to-left language.
 - **A picture.** `renderSvg(graph, positions, routes)`.
@@ -67,7 +69,8 @@ drawings as `workflow-*.svg`.
 | At most 4 stages a row | [workflow-rows-4.svg](workflow-rows-4.svg) |
 | Right to left, in Arabic | [workflow-rows-3-rtl.svg](workflow-rows-3-rtl.svg) |
 
-The PNG files are the same drawings as images.
+The PNG files are the same drawings as images. [article/](article) holds the formulas of the article
+as pictures, for publications that cannot typeset them.
 
 ## Further reading
 
