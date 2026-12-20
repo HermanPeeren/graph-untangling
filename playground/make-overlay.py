@@ -1,6 +1,8 @@
 """Makes workflow-graph.zip: the files of Joomla's workflow editor that use untangle.mjs.
 
-The playground's blueprint unpacks this zip over a fresh Joomla 6.2 site.
+The playground's blueprint unpacks this zip over a fresh Joomla 6.2 site. The blueprint
+asks for workflow-graph.zip?v=<the start of its SHA-256>, written here each time, so a
+browser or GitHub's cache never hands out the zip from before the last push.
 
     python make-overlay.py <path to a joomla-cms checkout of the branch, with the media built>
 
@@ -11,6 +13,8 @@ Build the media first, in that checkout:
 SPDX-License-Identifier: GPL-2.0-or-later
 """
 
+import hashlib
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -36,4 +40,12 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as zip:
     for name in FILES:
         zip.write(root / name, name)
 
-print(f'{target}: {len(FILES)} files')
+version = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+blueprint = target.with_name('blueprint.json')
+text, count = re.subn(r'"url": "workflow-graph\.zip(\?v=[0-9a-f]*)?"', f'"url": "workflow-graph.zip?v={version}"',
+                      blueprint.read_text(encoding='utf-8'))
+if count != 1:
+    sys.exit(f'{blueprint}: no single "url": "workflow-graph.zip" to give the version')
+blueprint.write_text(text, encoding='utf-8', newline='')
+
+print(f'{target}: {len(FILES)} files, version {version}')

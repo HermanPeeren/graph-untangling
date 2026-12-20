@@ -12,7 +12,7 @@
   "steps": [
     {
       "step": "unzip",
-      "url": "workflow-graph.zip"
+      "url": "workflow-graph.zip?v=18fe3f821eee"
     },
     {
       "step": "enableExtension",

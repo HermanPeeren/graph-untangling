@@ -23,7 +23,8 @@ The playground is thrown away when you close the tab.
 The [blueprint](playground/blueprint.json) installs Joomla 6.2, unpacks
 [workflow-graph.zip](playground/workflow-graph.zip) over it (the files of the workflow editor that use this
 library, from the `feature/workflow-graph-layout` branch of joomla-cms), turns on workflows for articles and
-adds the three workflows. [make-overlay.py](playground/make-overlay.py) makes the zip from a checkout of that branch.
+adds the three workflows. [make-overlay.py](playground/make-overlay.py) makes the zip from a checkout of that branch,
+and gives the zip's URL in the blueprint a version (`?v=` and the start of its SHA-256), so no cache hands out an older zip.
 [pr-test.json](playground/pr-test.json) adds only the workflows, for testing the pull request with the
 playground's `?pr=`.
 
