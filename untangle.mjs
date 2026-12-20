@@ -734,8 +734,8 @@ export function routeEdges(rects, edges, opts = {}) {
 
 function routeOnce(rects, edges, opts) {
   const {
-    stub = 20, portGap = 16, laneGap = 12, margin = 8, labelSize = () => ({ w: 100, h: 24 }), crowd = 60,
-    readingOrder = true,
+    stub = 20, portGap = 16, verticalPortGap = 24, laneGap = 12, margin = 8, labelSize = () => ({ w: 100, h: 24 }), crowd = 60,
+    readingOrder = true, keepClear = [],
   } = opts;
   const list = edges.filter((e) => rects.has(String(e.source)) && rects.has(String(e.target)))
     .map((e) => ({ ...e, source: String(e.source), target: String(e.target) }));
@@ -752,7 +752,42 @@ function routeOnce(rects, edges, opts) {
   const pairOf = (e) => [e.source, e.target].sort().join('|');
   const onSide = new Map();
   const crowding = (node, side, pair) => (onSide.get(`${node}|${side}`) || []).filter((p) => p !== pair).length;
-  for (const e of [...list].sort((a, b) => span(a) - span(b) || String(a.id).localeCompare(String(b.id)))) {
+  // Lines of a box in opts.keepClear (one the arrangement does not place) come last
+  // and keep as far as they can from the other lines and boxes
+  const clearOf = new Set(keepClear.map(String));
+  const keepsClear = (e) => clearOf.has(e.source) || clearOf.has(e.target);
+  const decided = [];
+  const near = 40;
+  const closeness = (pts, e) => {
+    let c = 0;
+    for (const [a, b] of segmentsOf(pts)) {
+      const vertical = Math.abs(a[0] - b[0]) < 0.01;
+      for (const { path, pair } of decided) {
+        // lines between the same two boxes go together; the lanes keep them apart
+        if (pair === pairOf(e)) continue;
+        for (const [p, q] of segmentsOf(path)) {
+          const pv = Math.abs(p[0] - q[0]) < 0.01;
+          if (vertical === pv) {
+            // parallel: how close, over how long a stretch
+            const [cc, dd] = vertical ? [0, 1] : [1, 0];
+            const lo = Math.max(Math.min(a[dd], b[dd]), Math.min(p[dd], q[dd]));
+            const hi = Math.min(Math.max(a[dd], b[dd]), Math.max(p[dd], q[dd]));
+            const d = Math.abs(a[cc] - p[cc]);
+            if (hi - lo > 1 && d < near) c += (near - d) * 10;
+          } else {
+            const [h1, h2, v1, v2] = vertical ? [p, q, a, b] : [a, b, p, q];
+            const x = v1[0];
+            const y = h1[1];
+            if (x > Math.min(h1[0], h2[0]) && x < Math.max(h1[0], h2[0]) && y > Math.min(v1[1], v2[1]) && y < Math.max(v1[1], v2[1])) c += 300;
+          }
+        }
+      }
+      for (const [id, r] of rects) if (id !== e.source && id !== e.target && segHitsRect([a, b], r, 30)) c += 300;
+    }
+    return c;
+  };
+  const order = (a, b) => Number(keepsClear(a)) - Number(keepsClear(b)) || span(a) - span(b) || String(a.id).localeCompare(String(b.id));
+  for (const e of [...list].sort(order)) {
     const rs = rects.get(e.source);
     const rt = rects.get(e.target);
     const pair = pairOf(e);
@@ -762,12 +797,13 @@ function routeOnce(rects, edges, opts) {
         if (e.source === e.target && sideS === sideT) continue;
         const pts = orthogonalPath(sideAnchor(rs, sideS), sideS, sideAnchor(rt, sideT), sideT, stub);
         const cost = 10000 * routeHits(pts, rects, e.source, e.target, margin) + 40 * (pts.length - 2) + pathLength(pts)
-          + crowd * (crowding(e.source, sideS, pair) + crowding(e.target, sideT, pair));
+          + crowd * (crowding(e.source, sideS, pair) + crowding(e.target, sideT, pair)) + (keepsClear(e) ? closeness(pts, e) : 0);
         if (!best || cost < best.cost) best = { cost, sideS, sideT };
       }
     }
     e.sideS = best.sideS;
     e.sideT = best.sideT;
+    decided.push({ path: orthogonalPath(sideAnchor(rs, e.sideS), e.sideS, sideAnchor(rt, e.sideT), e.sideT, stub), pair });
     for (const [node, side] of [[e.source, e.sideS], [e.target, e.sideT]]) {
       const k = `${node}|${side}`;
       if (!onSide.has(k)) onSide.set(k, []);
@@ -796,12 +832,38 @@ function routeOnce(rects, edges, opts) {
     const tie = (m) => (m.e.source < m.e.target ? 0 : 1);
     members.sort((a, b) => other(a) - other(b) || tie(a) - tie(b) || String(a.e.id).localeCompare(String(b.e.id)));
     const length = isHorizontalSide(side) ? r.h : r.w;
-    const spacing = Math.min(portGap, length / (members.length + 1));
+    // lines leaving the top or bottom run vertically: a bit further apart, so that
+    // the labels beside them have room
+    const spacing = Math.min(isHorizontalSide(side) ? portGap : verticalPortGap, length / (members.length + 1));
     members.forEach((m, i) => {
       const off = (i - (members.length - 1) / 2) * spacing;
       if (m.end === 'S') m.e.S = sideAnchor(r, side, off);
       else m.e.T = sideAnchor(r, side, off);
     });
+  }
+
+  // Lines from one box to another that leave and arrive on the same sides form a
+  // bundle. Its lines cross nowhere when their order clockwise round the one box is
+  // the reverse of their order clockwise round the other: so the outer line at one
+  // end is the outer line at the other, whether the bundle runs straight, turns a
+  // corner or turns back.
+  const clockwise = (side, p) => ({
+    top: p[0], right: p[1], bottom: -p[0], left: -p[1],
+  }[side]);
+  const bundles = new Map();
+  for (const e of list) {
+    if (e.source === e.target) continue;
+    const k = `${e.source}|${e.target}|${e.sideS}|${e.sideT}`;
+    if (!bundles.has(k)) bundles.set(k, []);
+    bundles.get(k).push(e);
+  }
+  const inBundle = new Set();
+  for (const bundle of bundles.values()) {
+    if (bundle.length < 2) continue;
+    bundle.forEach((e) => inBundle.add(e));
+    const { sideS, sideT } = bundle[0];
+    const ends = bundle.map((e) => e.T).sort((a, b) => clockwise(sideT, b) - clockwise(sideT, a));
+    bundle.sort((a, b) => clockwise(sideS, a.S) - clockwise(sideS, b.S)).forEach((e, n) => { e.T = ends[n]; });
   }
 
   // a line between two boxes that face each other and almost line up gets a
@@ -841,7 +903,13 @@ function routeOnce(rects, edges, opts) {
   const fixed = [];
   for (const e of list) { const s = segmentsOf(e.points); fixed.push(s[0], s.at(-1)); }
   const placed = [];
-  for (const e of list) {
+  // in a bundle, short lines first: the inner lines are the shorter ones, so they
+  // keep the lanes nearest the boxes and the outer lines go round them
+  const laneOrder = [...list];
+  const slots = laneOrder.flatMap((e, n) => (inBundle.has(e) ? [n] : []));
+  const shortFirst = slots.map((n) => laneOrder[n]).sort((a, b) => pathLength(a.points) - pathLength(b.points));
+  slots.forEach((n, k) => { laneOrder[n] = shortFirst[k]; });
+  for (const e of laneOrder) {
     const pts = e.points;
     for (let i = 1; i + 2 < pts.length; i++) {
       const vertical = Math.abs(pts[i][0] - pts[i + 1][0]) < 0.01;
@@ -850,13 +918,25 @@ function routeOnce(rects, edges, opts) {
       const ownFirst = [pts[0], pts[1]];
       const ownLast = [pts.at(-2), pts.at(-1)];
       let bestOffset = 0;
-      for (const off of [0, 1, -1, 2, -2, 3, -3, 4, -4]) {
+      // in a bundle, a stretch between two that both turn the same way (a U) tries
+      // the lanes outwards first, away from them, so its nested lines stay nested
+      const before = Math.sign(pts[i - 1][c] - base);
+      const after = Math.sign(pts[i + 2][c] - base);
+      const offsets = [0];
+      if (inBundle.has(e) && before && before === after) {
+        for (let n = 1; n <= 8; n++) offsets.push(-n * before);
+        for (let n = 1; n <= 4; n++) offsets.push(n * before);
+      } else {
+        for (let n = 1; n <= 4; n++) offsets.push(n, -n);
+      }
+      for (const off of offsets) {
         const v = base + off * laneGap;
         const seg = [[...pts[i]], [...pts[i + 1]]];
         seg[0][c] = v;
         seg[1][c] = v;
         const clash = [...placed, ...fixed].some((s) => s !== ownFirst && s !== ownLast && overlaps(seg, s));
-        const blocked = [...rects.entries()].some(([id, r]) => id !== e.source && id !== e.target && segHitsRect(seg, r, margin));
+        // nor through its own boxes: only its first and last stretch touch them
+        const blocked = [...rects.entries()].some(([id, r]) => segHitsRect(seg, r, id !== e.source && id !== e.target ? margin : 2));
         if (!clash && !blocked) { bestOffset = off; break; }
       }
       pts[i][c] = base + bestOffset * laneGap;
@@ -881,14 +961,42 @@ function routeOnce(rects, edges, opts) {
     return sameLine ? a.x < b.x : a.y < b.y;
   };
   const labels = [];
+  // Beside the other line of a pair there and back, a label moves away from that line,
+  // up to pairGap from it, and still covers its own line: the upper label of two
+  // horizontal lines goes up, the lower one down, the left one of two vertical lines
+  // goes left and the right one right.
+  const pairGap = 3;
+  const awayFromPartner = (e, lx, ly, w, h) => {
+    const partner = list.find((o) => o.source === e.target && o.target === e.source);
+    if (!partner) return [lx, ly];
+    for (const [a, b] of segmentsOf(partner.points)) {
+      const horizontal = Math.abs(a[1] - b[1]) < 0.01;
+      const vertical = Math.abs(a[0] - b[0]) < 0.01;
+      if (horizontal && Math.abs(a[1] - ly) > 0.01 && Math.abs(a[1] - ly) < h
+        && lx >= Math.min(a[0], b[0]) && lx <= Math.max(a[0], b[0])) {
+        return [lx, ly < a[1] ? a[1] - h / 2 - pairGap : a[1] + h / 2 + pairGap];
+      }
+      if (vertical && Math.abs(a[0] - lx) > 0.01 && Math.abs(a[0] - lx) < w
+        && ly >= Math.min(a[1], b[1]) && ly <= Math.max(a[1], b[1])) {
+        // the side towards the partner line stays put, whatever the label's real width
+        return lx < a[0] ? [a[0] - w / 2 - pairGap, ly, 'right'] : [a[0] + w / 2 + pairGap, ly, 'left'];
+      }
+    }
+    return [lx, ly];
+  };
   // the places along a line where its label may go, each with its cost
   const candidates = (e) => {
     const { w, h } = labelSize(e);
     const L = pathLength(e.points);
-    return [0.5, 0.4, 0.6, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, 0.15, 0.85].map((t) => {
-      const [lx, ly] = pointAt(e.points, L * t);
+    // each place moved away from the partner line, and (costing a little more) on the line
+    // itself, for when the moved label runs into something else
+    return [0.5, 0.4, 0.6, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, 0.15, 0.85].flatMap((t) => {
+      const on = pointAt(e.points, L * t);
+      const away = awayFromPartner(e, ...on, w, h);
+      return away[0] === on[0] && away[1] === on[1] ? [{ t, at: on, extra: 0 }] : [{ t, at: away, extra: 0 }, { t, at: on, extra: 8 }];
+    }).map(({ t, at: [lx, ly, anchor], extra }) => {
       const box = { x: lx - w / 2, y: ly - h / 2, w, h };
-      let cost = Math.abs(t - 0.5) * 10;
+      let cost = Math.abs(t - 0.5) * 10 + extra;
       for (const r of rects.values()) cost += 1000 * overlapArea(box, r, 8) / (w * h);
       for (const l of labels) cost += 500 * overlapArea(box, l, 4) / (w * h);
       // a line through the label, or within 12 px of it, makes it hard to read
@@ -896,11 +1004,14 @@ function routeOnce(rects, edges, opts) {
         if (o === e) continue;
         for (const s of segmentsOf(o.points)) if (segHitsRect(s, box, 12)) cost += 20;
       }
-      return { cost, box, lx, ly };
+      return {
+        cost, box, lx, ly, anchor,
+      };
     });
   };
   const place = (e, c) => {
     e.label = { x: c.lx, y: c.ly, w: c.box.w, h: c.box.h };
+    if (c.anchor) e.label.anchor = c.anchor;
     labels.push(c.box);
   };
   const byLength = list.slice().sort((a, b) => pathLength(a.points) - pathLength(b.points));
@@ -1043,6 +1154,15 @@ export function cost(m, collisions, area, against = 0, shape = 0, wide = 0) {
     + 5000 * against + 1500 * wide + 5000 * shape + 30 * m.bends + m.length + 0.002 * area;
 }
 
+/** Pairs of stages (linked there and back) that are not side by side in a row. */
+function stackedPairs(pairs, rects) {
+  return pairs.filter(([a, b]) => {
+    const ra = rects.get(a);
+    const rb = rects.get(b);
+    return Math.min(ra.y + ra.h, rb.y + rb.h) - Math.max(ra.y, rb.y) <= 0;
+  }).length;
+}
+
 /** Boxes beyond maxPerRow side by side: for each box, the boxes level with it. */
 function tooWide(rects, maxPerRow) {
   if (!maxPerRow) return 0;
@@ -1058,17 +1178,26 @@ function tooWide(rects, maxPerRow) {
 /**
  * Forward edges (as found by the layering) that go against the reading order.
  * As in a text: forward is further down, or to the right without going up.
+ * A line back along its row is fine for a stage that a line from above already
+ * reaches: that one is read first, the other comes in from the side.
  */
 function againstFlow(flow, rects, horizontal) {
   let c = 0;
+  const fromAbove = new Set();
+  const back = [];
   for (const [u, v] of flow) {
     const a = rects.get(u);
     const b = rects.get(v);
     const down = horizontal ? b.x >= a.x + a.w : b.y >= a.y + a.h;
     const aside = horizontal ? b.y >= a.y + a.h && b.x + b.w > a.x : b.x >= a.x + a.w && b.y + b.h > a.y;
-    if (!down && !aside) c++;
+    const level = horizontal ? b.x < a.x + a.w && b.x + b.w > a.x : b.y < a.y + a.h && b.y + b.h > a.y;
+    if (down) fromAbove.add(v);
+    else if (!aside) {
+      if (level) back.push(v);
+      else c++;
+    }
   }
-  return c;
+  return c + back.filter((v) => !fromAbove.has(v)).length;
 }
 
 /**
@@ -1185,13 +1314,18 @@ function toOrigin(positions) {
 export function gridLayout(graph, layered, opts = {}) {
   const {
     maxPerRow = 3, iterations = 2000, runs = 3, maxRuns = 3 * runs, seed = 1, colGap = 100, rowGap = 150, target = 0, patience = 400,
-    labelSize = () => ({ w: 100, h: 24 }), routeOptions = {}, flow = layered.flow, onProgress = null,
+    labelSize = () => ({ w: 100, h: 24 }), routeOptions = {}, flow = layered.flow, onProgress = null, stackedPair = 1000,
+    startAside = 3000,
   } = opts;
   const random = rng(seed);
   const byId = new Map(graph.nodes.map((n) => [String(n.id), n]));
   // in reading order, so the search does not depend on how the stages are numbered
   const ids = layered.layers.flat().filter((id) => byId.has(id));
   const rowsMax = Math.ceil(ids.length / maxPerRow) + 2;
+  // stages linked there and back; side by side in a row, their two lines run
+  // horizontally, which reads more easily and takes less room than one above the other
+  const pairs = graph.edges.filter((e) => graph.edges.some((o) => o.source === e.target && o.target === e.source))
+    .map((e) => [String(e.source), String(e.target)]).filter(([a, b]) => a < b);
   const labelBetween = new Map();
   for (const e of graph.edges) {
     const k = [String(e.source), String(e.target)].sort().join('|');
@@ -1262,8 +1396,13 @@ export function gridLayout(graph, layered, opts = {}) {
     const width = Math.max(...xs.map((r) => r.x + r.w));
     const height = Math.max(...xs.map((r) => r.y + r.h));
     const against = againstFlow(flow, rects, false);
+    const stacked = stackedPairs(pairs, rects);
+    // the first stage starts the drawing, at the top left (for a left-to-right reader)
+    const first = ids.length ? rects.get(ids[0]) : null;
+    const aside = first ? Number(xs.some((r) => r.y + r.h <= first.y)) + Number(xs.some((r) => r.x + r.w <= first.x)) : 0;
     return {
-      cells, pos, routes, m: { ...m, against, wide: 0 }, score: cost(m, 0, width * height, against),
+      cells, pos, routes, m: { ...m, against, wide: 0 },
+      score: cost(m, 0, width * height, against) + stackedPair * stacked + startAside * aside,
     };
   };
 
@@ -1298,7 +1437,9 @@ export function gridLayout(graph, layered, opts = {}) {
     // another cell (a swap when that cell is taken), take the best, repeat
     current = descend(current);
     if (current.score < best.score) best = current;
-    onProgress?.({ positions: best.pos, metrics: best.m, run: run + 1, runs: Math.max(runs, run + 1) });
+    onProgress?.({
+      positions: best.pos, metrics: best.m, score: best.score, run: run + 1, runs: Math.max(runs, run + 1),
+    });
     // a whole run without improvement on a clean drawing: more runs will not help
     if (best.score >= before && run > 0 && isClean(best.m, target)) break;
   }
@@ -1362,7 +1503,7 @@ export function gridLayout(graph, layered, opts = {}) {
     }
   }
   return {
-    ...layered, positions: best.pos, routes: best.routes, metrics: best.m, cells: Object.fromEntries(best.cells),
+    ...layered, positions: best.pos, routes: best.routes, metrics: best.m, cells: Object.fromEntries(best.cells), score: best.score,
   };
 }
 
@@ -1389,7 +1530,7 @@ const mirrorRoute = (r, sum) => {
     sideS: flip[r.sideS] || r.sideS,
     sideT: flip[r.sideT] || r.sideT,
     points: r.points.map(([x, y]) => [sum - x, y]),
-    label: r.label && { ...r.label, x: sum - r.label.x },
+    label: r.label && { ...r.label, x: sum - r.label.x, ...(r.label.anchor && { anchor: flip[r.label.anchor] }) },
   };
 };
 
@@ -1425,9 +1566,25 @@ function searchLayout(graph, opts) {
   const before = measure(routes0, rects0);
   const target = cr.crossingNumber ?? cr.lowerBound;
   if (maxPerRow) {
-    const grid = gridLayout(graph, layered, {
-      ...opts.grid, maxPerRow, target, labelSize: opts.route?.labelSize, routeOptions: opts.route, onProgress: opts.onProgress,
+    // the search follows a random path and can end in different valleys: a few
+    // searches with different seeds, and the best of them. The progress shows only
+    // drawings better than the one shown before.
+    let grid = null;
+    let shown = Infinity;
+    let reports = 0;
+    const onProgress = opts.onProgress && ((p) => {
+      if (p.score >= shown) return;
+      shown = p.score;
+      reports += 1;
+      opts.onProgress({ ...p, run: reports, runs: reports });
     });
+    const { seeds = 3 } = opts.grid ?? {};
+    for (let i = 0; i < seeds; i++) {
+      const found = gridLayout(graph, layered, {
+        ...opts.grid, seed: (opts.grid?.seed ?? 1) + i, maxPerRow, target, labelSize: opts.route?.labelSize, routeOptions: opts.route, onProgress,
+      });
+      if (!grid || found.score < grid.score) grid = found;
+    }
     return {
       crossingNumber: cr,
       layered: { ...layered, metrics: before, routes: routes0 },
