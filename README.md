@@ -26,8 +26,7 @@ library, from the `feature/workflow-graph-layout` branch of joomla-cms), turns o
 adds the three workflows. [make-overlay.py](playground/make-overlay.py) makes the zip from a checkout of that branch,
 and gives the zip's URL in the blueprint a version (`?v=` and the start of its SHA-256), so no cache hands out an older zip.
 [pr-test.json](playground/pr-test.json) adds only the workflows, for testing the pull request with the
-playground's `?pr=`, and also *Brian's Content Workflow*, from Brian Teeman's test of the pull request: the same stages
-and transitions as the Blog Workflow, created in another order, never arranged.
+playground's `?pr=`.
 
 ## What it does
 
