@@ -25,6 +25,8 @@ FILES = [
     'administrator/components/com_workflow/src/View/Graph/HtmlView.php',
     'administrator/components/com_workflow/tmpl/graph/default_texts.php',
     'administrator/language/en-GB/com_workflow.ini',
+    'media/com_workflow/css/workflow-graph.css',
+    'media/com_workflow/css/workflow-graph.min.css',
     'media/com_workflow/js/workflow-graph.js',
     'media/com_workflow/js/workflow-graph.min.js',
     'media/com_workflow/js/workflow-graph-client.js',

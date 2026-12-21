@@ -14,10 +14,10 @@ stages of a workflow and to route its transitions.
 **[Open the workflow editor in Joomla Playground](https://hermanpeeren.github.io/joomla-playground-extensions/?blueprint-url=https://raw.githubusercontent.com/HermanPeeren/graph-untangling/main/playground/blueprint.json)**:
 Joomla running in your browser, nothing to install. It opens the *Documentation Contributions Workflow*
 in the graphical workflow editor, with its stages where the editor puts them now, tangled. Choose
-*Stages Per Row* and click **Arrange Stages**; drag a stage, and the lines follow. The same workflow
+*Maximum Stages Per Row* and click **Arrange Stages**; drag a stage, and the lines follow. The same workflow
 *never arranged* (Content: Workflows) has no stage positions yet: the editor arranges it when you open it.
-*Brian's Content Workflow*, from Brian Teeman's test of the pull request (9 stages with a short description
-each, 12 transitions), is never arranged too: try it with 4 or 6 stages per row.
+The *Blog Workflow*, as Joomla's Blog Sample Data creates it (9 stages with a short description each,
+12 transitions), is never arranged too: try it with 3, 4, 5 or 6 stages per row.
 The playground is thrown away when you close the tab.
 
 The [blueprint](playground/blueprint.json) installs Joomla 6.2, unpacks
@@ -26,8 +26,8 @@ library, from the `feature/workflow-graph-layout` branch of joomla-cms), turns o
 adds the three workflows. [make-overlay.py](playground/make-overlay.py) makes the zip from a checkout of that branch,
 and gives the zip's URL in the blueprint a version (`?v=` and the start of its SHA-256), so no cache hands out an older zip.
 [pr-test.json](playground/pr-test.json) adds only the workflows, for testing the pull request with the
-playground's `?pr=`, and also the *Blog Workflow* as Joomla's Blog Sample Data creates it: the same stages and
-transitions as Brian's, created in another order, never arranged.
+playground's `?pr=`, and also *Brian's Content Workflow*, from Brian Teeman's test of the pull request: the same stages
+and transitions as the Blog Workflow, created in another order, never arranged.
 
 ## What it does
 
