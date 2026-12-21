@@ -61,7 +61,9 @@ node demo.mjs
 Node 18 or later. The demo checks the crossing numbers of K4 to K6, K3,3, K3,4, the cube and the
 Petersen graph, and lays out the *Documentation Contributions Workflow* (7 stages, 10 transitions):
 as the editor draws it now, in one column, and with at most 2, 3 or 4 stages a row. It writes the
-drawings as `workflow-*.svg`.
+drawings as `workflow-*.svg`. It also lays out the *Blog Workflow* of Joomla's Blog Sample Data (9 stages,
+12 transitions, one of them from *From Any*) as the editor arranges it, with at most 2 to 6 stages a row,
+as `blog-rows-*.svg`.
 
 | Drawing | |
 |---|---|
@@ -71,6 +73,11 @@ drawings as `workflow-*.svg`.
 | At most 3 stages a row | [workflow-rows-3.svg](workflow-rows-3.svg) |
 | At most 4 stages a row | [workflow-rows-4.svg](workflow-rows-4.svg) |
 | Right to left, in Arabic | [workflow-rows-3-rtl.svg](workflow-rows-3-rtl.svg) |
+| Blog Workflow, at most 2 stages a row | [blog-rows-2.svg](blog-rows-2.svg) |
+| Blog Workflow, at most 3 stages a row | [blog-rows-3.svg](blog-rows-3.svg) |
+| Blog Workflow, at most 4 stages a row | [blog-rows-4.svg](blog-rows-4.svg) |
+| Blog Workflow, at most 5 stages a row | [blog-rows-5.svg](blog-rows-5.svg) |
+| Blog Workflow, at most 6 stages a row | [blog-rows-6.svg](blog-rows-6.svg) |
 
 The PNG files are the same drawings as images. [article/](article) holds the formulas of the article
 as pictures, for publications that cannot typeset them.

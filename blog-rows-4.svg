@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -270 1471 1128" font-family="Arial, sans-serif" font-size="12">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3071d8"/></marker></defs>
+<rect x="-40" y="-270" width="1471" height="1128" fill="#ffffff"/>
+<text x="0" y="-230" font-size="16" font-weight="bold" fill="#222">Blog Workflow, at most 4 stages a row</text>
+<path d="M250 288 L714 288" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M922 288 L1141 288" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1266 334 L1266 484" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1154 530 L943 530" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M818 484 L818 334" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M693 530 L651 530 Q643 530 643 538 L643 748 Q643 756 635 756 L593 756" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M125 334 L125 726" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M125 92 L125 242" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M593 772 L863 772 Q867 772 867 768 L867 768 Q867 764 871 764 L1141 764" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M385 772 L198.5 772" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1141 788 L593 788" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 -132 L560 38 Q560 46 552 46 L210.5 46" fill="none" stroke="#3071d8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="0" y="242" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="125" y="292" text-anchor="middle" fill="#fff" font-weight="bold">Idea</text>
+<rect x="714" y="242" width="208" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="818" y="292" text-anchor="middle" fill="#fff" font-weight="bold">Copywriting</text>
+<rect x="1141" y="242" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="1266" y="292" text-anchor="middle" fill="#fff" font-weight="bold">Graphic Design</text>
+<rect x="1154" y="484" width="224" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="1266" y="534" text-anchor="middle" fill="#fff" font-weight="bold">Fact Check</text>
+<rect x="693" y="484" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="818" y="534" text-anchor="middle" fill="#fff" font-weight="bold">Content Review</text>
+<rect x="385" y="726" width="208" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="489" y="776" text-anchor="middle" fill="#fff" font-weight="bold">Published</text>
+<rect x="39.5" y="0" width="171" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="125" y="50" text-anchor="middle" fill="#fff" font-weight="bold">On Hold</text>
+<rect x="51.5" y="726" width="147" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="125" y="776" text-anchor="middle" fill="#fff" font-weight="bold">Trashed</text>
+<rect x="1141" y="726" width="250" height="92" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="1266" y="776" text-anchor="middle" fill="#fff" font-weight="bold">Unpublished</text>
+<rect x="500" y="-200" width="120" height="68" rx="6" fill="#132f53" stroke="#0b1d33"/>
+<text x="560" y="-162" text-anchor="middle" fill="#fff" font-weight="bold">From Any</text>
+<rect x="406.5" y="273" width="151" height="30" rx="4" fill="#2a6fc9"/>
+<text x="482" y="292" text-anchor="middle" fill="#fff" font-size="11">Write Article</text>
+<rect x="952.5" y="273" width="158" height="30" rx="4" fill="#2a6fc9"/>
+<text x="1031.5" y="292" text-anchor="middle" fill="#fff" font-size="11">Graphic Design</text>
+<rect x="1197.5" y="394" width="137" height="30" rx="4" fill="#2a6fc9"/>
+<text x="1266" y="413" text-anchor="middle" fill="#fff" font-size="11">Check Facts</text>
+<rect x="969.5" y="515" width="158" height="30" rx="4" fill="#2a6fc9"/>
+<text x="1048.5" y="534" text-anchor="middle" fill="#fff" font-size="11">Review Content</text>
+<rect x="774" y="394" width="88" height="30" rx="4" fill="#2a6fc9"/>
+<text x="818" y="413" text-anchor="middle" fill="#fff" font-size="11">Edit</text>
+<rect x="546.5" y="628" width="193" height="30" rx="4" fill="#2a6fc9"/>
+<text x="643" y="647" text-anchor="middle" fill="#fff" font-size="11">Publish and Feature</text>
+<rect x="77.5" y="515" width="95" height="30" rx="4" fill="#2a6fc9"/>
+<text x="125" y="534" text-anchor="middle" fill="#fff" font-size="11">Trash</text>
+<rect x="56.5" y="152" width="137" height="30" rx="4" fill="#2a6fc9"/>
+<text x="125" y="171" text-anchor="middle" fill="#fff" font-size="11">Resume Idea</text>
+<rect x="805.5" y="755" width="123" height="30" rx="4" fill="#2a6fc9"/>
+<text x="867" y="774" text-anchor="middle" fill="#fff" font-size="11">Unpublish</text>
+<rect x="244.25" y="757" width="95" height="30" rx="4" fill="#2a6fc9"/>
+<text x="291.75" y="776" text-anchor="middle" fill="#fff" font-size="11">Trash</text>
+<rect x="955.9000000000001" y="767" width="151" height="30" rx="4" fill="#2a6fc9"/>
+<text x="1031.4" y="786" text-anchor="middle" fill="#fff" font-size="11">Publish again</text>
+<rect x="405.75" y="31" width="137" height="30" rx="4" fill="#2a6fc9"/>
+<text x="474.25" y="50" text-anchor="middle" fill="#fff" font-size="11">Set on Hold</text>
+</svg>

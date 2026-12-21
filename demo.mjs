@@ -1,8 +1,8 @@
-// node demo.mjs — checks the algorithms on known graphs and lays out the documentation workflow.
+// node demo.mjs — checks the algorithms on known graphs and lays out the documentation workflow and the Blog Workflow.
 // SPDX-License-Identifier: GPL-2.0-or-later
 import { writeFileSync } from 'node:fs';
 import {
-  crossingNumber, layoutGraph, renderSvg, measure, rectsFrom, roundedPath,
+  crossingNumber, layoutGraph, renderSvg, measure, rectsFrom, roundedPath, routeEdges,
 } from './untangle.mjs';
 
 // ---- known crossing numbers --------------------------------------------------
@@ -155,5 +155,54 @@ for (const [file, title, extra, rtl] of variants) {
   console.log(`  ${title.padEnd(23)}: start ${JSON.stringify(result.layered.metrics)}`);
   console.log(`  ${''.padEnd(23)}  final ${JSON.stringify(result.metrics)} ${w}x${h} px, ${ms} ms`);
   writeFileSync(new URL(`./workflow-${file}.svg`, import.meta.url), renderSvg(rtl ? workflowArabic : graph, result.positions, rtl ? result.routes.map((r) => ({ ...r, title: arabicTransitions[r.id] })) : result.routes, { title, rtl }));
+}
+
+// ---- the Blog Workflow of Joomla's Blog Sample Data -------------------------------
+// As the editor arranges it: the stages in the order the sample data creates them, with
+// the sizes the editor gives their boxes; Published, the default stage, as the root.
+// From Any is not arranged: the editor puts it above the stages, and its line keeps clear.
+const blog = {
+  nodes: [
+    stage('idea', 'Idea', 250, 92),
+    stage('copy', 'Copywriting', 208, 92),
+    stage('design', 'Graphic Design', 250, 92),
+    stage('facts', 'Fact Check', 224, 92),
+    stage('review', 'Content Review', 250, 92),
+    stage('published', 'Published', 208, 92),
+    stage('hold', 'On Hold', 171, 92),
+    stage('trashed', 'Trashed', 147, 92),
+    stage('unpublished', 'Unpublished', 250, 92),
+  ],
+  edges: [
+    { id: 1, source: 'idea', target: 'copy', title: 'Write Article' },
+    { id: 2, source: 'copy', target: 'design', title: 'Graphic Design' },
+    { id: 3, source: 'design', target: 'facts', title: 'Check Facts' },
+    { id: 4, source: 'facts', target: 'review', title: 'Review Content' },
+    { id: 5, source: 'review', target: 'copy', title: 'Edit' },
+    { id: 6, source: 'review', target: 'published', title: 'Publish and Feature' },
+    { id: 8, source: 'idea', target: 'trashed', title: 'Trash' },
+    { id: 9, source: 'hold', target: 'idea', title: 'Resume Idea' },
+    { id: 10, source: 'published', target: 'unpublished', title: 'Unpublish' },
+    { id: 11, source: 'published', target: 'trashed', title: 'Trash' },
+    { id: 12, source: 'unpublished', target: 'published', title: 'Publish again' },
+  ],
+};
+const blogWithAny = {
+  nodes: [...blog.nodes, stage('from_any', 'From Any', 120)],
+  edges: [...blog.edges, { id: 7, source: 'from_any', target: 'hold', title: 'Set on Hold' }],
+};
+console.log('\nBlog Workflow of the Blog Sample Data (9 stages and From Any, 12 transitions)');
+for (const perRow of [2, 3, 4, 5, 6]) {
+  const t0 = Date.now();
+  const result = layoutGraph(blog, {
+    layered: { roots: ['published'], rankSep: 160, nodeSep: 100, maxPerRow: perRow },
+    route: { labelSize },
+    improve: { iterations: 3000, grid: 20 },
+  });
+  const positions = { ...result.positions, from_any: { x: 500, y: -200 } };
+  const routes = routeEdges(rectsFrom(blogWithAny, positions), blogWithAny.edges, { labelSize, keepClear: ['from_any'] });
+  const metrics = measure(routes, rectsFrom(blogWithAny, positions));
+  console.log(`  at most ${perRow} a row: ${JSON.stringify(metrics)}, ${Date.now() - t0} ms`);
+  writeFileSync(new URL(`./blog-rows-${perRow}.svg`, import.meta.url), renderSvg(blogWithAny, positions, routes, { title: `Blog Workflow, at most ${perRow} stages a row` }));
 }
 void roundedPath;
